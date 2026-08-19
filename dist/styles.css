@@ -172,3 +172,30 @@ input[type=range]::-webkit-slider-thumb:hover {
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
+
+/* ===== BLINDAGEM ABSOLUTA DE CLIQUES, MODAIS E OVERLAYS (ZERO BLOQUEIO DE CLIQUES) ===== */
+.hidden {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+div[id$="Modal"].hidden,
+.modal-backdrop.hidden,
+#articleModal.hidden,
+#adminModal.hidden {
+  display: none !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+  z-index: -9999 !important;
+  opacity: 0 !important;
+}
+
+div[id$="Modal"]:not(.hidden),
+#articleModal:not(.hidden),
+#adminModal:not(.hidden) {
+  display: flex !important;
+  pointer-events: auto !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  z-index: 50 !important;
+}
