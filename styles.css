@@ -1,0 +1,174 @@
+@charset "UTF-8";
+
+/* ==========================================================================
+   MONIQUE PASSOS GESTÃO DE NEGÓCIOS - DESIGN SYSTEM & ESTILIZAÇÃO COMPLEMENTAR
+   ========================================================================== */
+
+:root {
+  --primary-navy: #0A192F;
+  --secondary-navy: #0F172A;
+  --dark-slate: #1E293B;
+  --gold-light: #F3E7C4;
+  --gold-primary: #D4AF37;
+  --gold-dark: #A27C17;
+  --off-white: #F8FAFC;
+  --soft-gray: #F1F5F9;
+  --border-light: rgba(226, 232, 240, 0.8);
+  --shadow-gold: 0 10px 30px -10px rgba(212, 175, 55, 0.25);
+  --shadow-card: 0 20px 40px -15px rgba(15, 23, 42, 0.07);
+  --shadow-hover: 0 25px 50px -12px rgba(15, 23, 42, 0.15);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #334155;
+  background-color: #FFFFFF;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 6px;
+  border: 2px solid #F1F5F9;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}
+
+/* Selection */
+::selection {
+  background-color: #D4AF37;
+  color: #0A192F;
+}
+
+/* Glassmorphism Components */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.glass-nav-dark {
+  background: rgba(10, 25, 47, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.glass-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: var(--shadow-card);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(212, 175, 55, 0.4);
+  box-shadow: var(--shadow-hover), var(--shadow-gold);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #DFB15B 0%, #D4AF37 50%, #9A7B1C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-gradient-bg {
+  background: linear-gradient(135deg, #DFB15B 0%, #D4AF37 50%, #B8860B 100%);
+}
+
+.gold-gradient-bg:hover {
+  background: linear-gradient(135deg, #E6BE6B 0%, #DFB15B 50%, #C59B27 100%);
+}
+
+.navy-gradient-bg {
+  background: linear-gradient(135deg, #0A192F 0%, #0F172A 60%, #1E293B 100%);
+}
+
+/* Micro-animations */
+@keyframes pulseGold {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(212, 175, 55, 0);
+  }
+}
+
+.pulse-gold {
+  animation: pulseGold 2.5s infinite;
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.float-gentle {
+  animation: floatGentle 6s ease-in-out infinite;
+}
+
+/* Range input custom styling */
+input[type=range] {
+  -webkit-appearance: none;
+  width: 100%;
+  background: #E2E8F0;
+  height: 8px;
+  border-radius: 4px;
+  outline: none;
+}
+
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #D4AF37;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease-in-out;
+}
+
+input[type=range]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  background: #E6BE6B;
+}
+
+/* Video Player in Cards */
+.media-container video,
+.media-container img {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover .media-container img {
+  transform: scale(1.04);
+}
+
+/* Toast Notification */
+#toastNotification {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Modal Backdrop */
+.modal-backdrop {
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
